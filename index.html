@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>هوای شهر من</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <h1>هوای شهر من</h1>
+        </header>
+        <main class="weather-app">
+            <section class="search-section">
+                <h2>جستجوی شهر</h2>
+                <form id="search-form" class="search-form">
+                    <label for="city-input">نام شهر</label>
+                    <input
+                        type="text"
+                        id="city-input"
+                        name="city"
+                        placeholder="مثلا کرمان"
+                    >
+                    <button type="submit">جستجو</button>
+                </form>
+                <p id="search-message" role="status"></p>
+            </section>
+            <section class="results-section" aria-labelledby="results-heading" hidden>
+                <h2 id="results-heading">نتایج جستجو</h2>
+                <ul id="city-results" class="city-results">
+                </ul>
+            </section>
+            <section
+                id="current-weather-section"
+                class="current-weather-section"
+                aria-labelledby="current-weather-heading"
+                hidden
+            >
+                <h2 id="current-weather-heading">آب‌وهوای فعلی</h2>
+                <article id="current-weather-card" class="current-weather-card">
+                    <header class="weather-card-header">
+                        <div class="location-info">
+                            <h3>
+                                <span id="current-city"></span>،
+                                <span id="current-country"></span>
+                            </h3>
+                        </div>
+                        <div class="weather-condition">
+                            <span id="current-weather-icon" aria-hidden="true"></span>
+                            <p id="current-weather-description"></p>
+                        </div>
+                    </header>
+                    <div class="temperature-info">
+                        <p class="current-temperature">
+                            <span id="current-temperature"></span> °C
+                        </p>
+                        <p>
+                            دمای احساسی:
+                            <span id="apparent-temperature"></span> °C
+                        </p>
+                    </div>
+                    <dl class="weather-details">
+                        <div class="weather-detail">
+                            <dt>رطوبت</dt>
+                            <dd>
+                                <span id="current-humidity"></span>٪
+                            </dd>
+                        </div>
+                        <div class="weather-detail">
+                            <dt>سرعت باد</dt>
+                            <dd>
+                                <span id="current-wind-speed"></span> km/h
+                            </dd>
+                        </div>
+                    </dl>
+                </article>
+            </section>
+            <section
+                id="forecast-section"
+                class="forecast-section"
+                aria-labelledby="forecast-heading"
+                hidden
+            >
+                <h2 id="forecast-heading">پیش‌ بینی هفت روز آینده</h2>
+                <ul id="forecast-list" class="forecast-list">
+                    <template id="forecast-card-template">
+                        <li class="forecast-card">
+                            <h3 class="forecast-day"></h3>
+                            <div class="forecast-condition">
+                                <span class="forecast-icon" aria-hidden="true"></span>
+                                <p class="forecast-description"></p>
+                            </div>
+                            <dl class="forecast-details">
+                                <div class="forecast-detail">
+                                    <dt>بیشینه دما</dt>
+                                    <dd>
+                                        <span class="forecast-max"></span> °C
+                                    </dd>
+                                </div>
+                                <div class="forecast-detail">
+                                    <dt>کمینه دما</dt>
+                                    <dd>
+                                        <span class="forecast-min"></span> °C
+                                    </dd>
+                                </div>
+                                <div class="forecast-detail">
+                                    <dt>احتمال بارش</dt>
+                                    <dd>
+                                        <span class="forecast-precipitation"></span>٪
+                                    </dd>
+                                </div>
+                            </dl>
+                        </li>
+                    </template>
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>
