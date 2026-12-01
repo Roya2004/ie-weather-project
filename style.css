@@ -1,0 +1,244 @@
+/* Global Box Sizing */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Global Styles */
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #222;
+    background-color: #f0f4f8;
+}
+
+
+/* Site header styling */
+.site-header {
+    background-color: #182f4d;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Remove default heading margin */
+.site-header h1 {
+    margin: 0;
+}
+
+/* Main application layout */
+.weather-app {
+    width: 100%; /* use the whole available width */
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 20px;
+}
+
+
+/* Search section container */
+.search-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px; /* Round the corners */
+}
+
+/* Search section heading */
+.search-section h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Arrange search form elements using Flexbox */
+.search-form {
+    display: flex; /* Enable flexbox */
+    align-items: center;
+    gap: 12px;
+}
+
+/* Search input styling */
+.search-form input {
+    flex: 1; /* label & buttton have their own size, input fills the remaining space */
+    min-width: 0;
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+/* Search button styling */
+.search-form button {
+    flex: none; /* its size doesn't change & is stable */
+    font: inherit;
+    padding: 10px 20px;
+    background-color: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Search button hover state */
+.search-form button:hover {
+    background-color: #2d527d;
+}
+
+
+
+/* Search results container */
+.results-section {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+/* Search results heading */
+.results-section h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Arrange search results vertically */
+.city-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* City selection buttons */
+.city-results button {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    text-align: right;
+    color: #222;
+    background-color: #f0f4f8;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* City button hover state */
+.city-results button:hover {
+    background-color: #dce6f0;
+}
+
+/* Search status message */
+#search-message {
+    margin: 12px 0 0;
+    color: #475569;
+}
+
+/* Remove spacing when there is no message */
+#search-message:empty {
+    display: none;
+}
+
+/* Error message state */
+#search-message.error {
+    color: #b91c1c;
+}
+
+/* Disabled search button while loading */
+.search-form button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+
+/* Current weather section spacing */
+.current-weather-section {
+    margin-top: 20px;
+}
+
+/* Current weather section heading */
+.current-weather-section h2 {
+    margin: 0 0 16px;
+}
+
+/* Current weather card - default day appearance */
+.current-weather-card {
+    background-color: #dbeafe;
+    color: #182f4d;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+/* Night appearance */
+.current-weather-card.is-night {
+    background-color: #182f4d;
+    color: white;
+}
+
+/* Arrange location and weather condition */
+.weather-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+/* City and country heading */
+.location-info h3 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Weather icon and description alignment */
+.weather-condition {
+    text-align: center;
+}
+
+/* Weather icon size */
+#current-weather-icon {
+    font-size: 48px;
+}
+
+/* Weather description spacing */
+#current-weather-description {
+    margin: 0;
+}
+
+/* Temperature information */
+.temperature-info {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Main temperature value */
+.current-temperature {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Arrange humidity and wind information */
+.weather-details {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+}
+
+/* Individual weather detail box */
+.weather-detail {
+    flex: 1;
+    padding: 16px;
+    background-color: rgb(255 255 255 / 15%);
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Weather detail label */
+.weather-detail dt {
+    font-size: 14px;
+}
+
+/* Weather detail value */
+.weather-detail dd {
+    margin: 4px 0 0;
+    font-size: 20px;
+    font-weight: bold;
+}
