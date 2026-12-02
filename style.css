@@ -287,22 +287,17 @@ body {
 /* Weather condition description */
 .forecast-description {
     margin: 4px 0 12px;
-    font-size: 14px;
-}
-
-/* Daily weather details */
-.forecast-details {
-    margin: 0;
+    font-size: 15px;
 }
 
 /* Spacing between weather details */
 .forecast-detail {
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 /* Weather detail labels */
 .forecast-detail dt {
-    font-size: 13px;
+    font-size: 14px;
     color: #64748b;
 }
 
@@ -312,6 +307,7 @@ body {
     font-size: 16px;
     font-weight: bold;
 }
+
 
 /* Responsive layout for mobile screens */
 @media (width < 600px) {
