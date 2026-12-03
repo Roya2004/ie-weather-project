@@ -26,6 +26,9 @@ const unitToggle = document.getElementById("unit-toggle");
 const temperatureUnitLabel = document.getElementById("temperature-unit");
 const apparentTemperatureUnitLabel = document.getElementById("apparent-temperature-unit");
 
+const recentCitiesSection = document.getElementById("recent-cities-section");
+const recentCitiesList = document.getElementById("recent-cities-list");
+
 // Store the cities returned by the Geocoding API
 let cityResults = [];
 
@@ -42,6 +45,7 @@ let isWeatherLoading = false;
 // Store the user's preferred temperature unit.
 let temperatureUnit = loadTemperatureUnit();
 
+let recentCities = loadRecentCities();
 
 // Convert a weather code into its Persian description and icon.
 function getWeatherInfo(weatherCode) {
@@ -130,6 +134,75 @@ function loadTemperatureUnit() {
     }
 
     return "°C";
+}
+
+
+// Load recently viewed cities from localStorage
+function loadRecentCities() {
+    try {
+        const savedCities = localStorage.getItem("recentCities");
+
+        if (savedCities) {
+            const cities = JSON.parse(savedCities);
+
+            if (Array.isArray(cities)) {
+                return cities.slice(0, 5);
+            }
+        }
+    } catch (error) {
+        // Use an empty list if stored data is unavailable
+    }
+
+    return [];
+}
+
+
+// Store the five most recently viewed cities
+function saveRecentCity(city) {
+    recentCities = recentCities.filter((item) =>
+        getWeatherCacheKey(item) !== getWeatherCacheKey(city)
+    );
+
+    recentCities.unshift(city);
+    recentCities = recentCities.slice(0, 5);
+
+    try {
+        localStorage.setItem(
+            "recentCities",
+            JSON.stringify(recentCities)
+        );
+    } catch (error) {
+        // Keep recent cities in memory if localStorage is unavailable
+    }
+}
+
+
+// Create and display buttons for recently viewed cities
+function renderRecentCities() {
+    recentCitiesList.textContent = "";
+
+    recentCities.forEach((city) => {
+        const listItem = document.createElement("li");
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = city.name;
+
+        // Open the selected city without a new geocoding request
+        button.addEventListener("click", () => {
+            if (isSearchLoading || isWeatherLoading) {
+                return;
+            }
+
+            cityInput.value = city.name;
+            selectCity(city);
+        });
+
+        listItem.append(button);
+        recentCitiesList.append(listItem);
+    });
+
+    recentCitiesSection.hidden = recentCities.length === 0;
 }
 
 // Convert Celsius to the selected display unit
@@ -320,6 +393,9 @@ async function fetchWeather(city) {
 
         renderCurrentWeather(city);
         renderForecast();
+        // Update the recently viewed cities.
+        saveRecentCity(city);
+        renderRecentCities();
 
         searchMessage.textContent =
             `اطلاعات آب‌ و هوای ${city.name} دریافت شد.`;
@@ -606,3 +682,5 @@ function renderForecast() {
 searchForm.addEventListener("submit", handleSearch);
 // Listen for temperature unit changes.
 unitToggle.addEventListener("click", toggleTemperatureUnit);
+// Display saved recent cities when the page loads.
+renderRecentCities();
