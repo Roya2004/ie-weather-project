@@ -22,16 +22,25 @@ const currentWindSpeed = document.getElementById("current-wind-speed");
 const forecastSection = document.getElementById("forecast-section");
 const forecastList = document.getElementById("forecast-list");
 
+const unitToggle = document.getElementById("unit-toggle");
+const temperatureUnitLabel = document.getElementById("temperature-unit");
+const apparentTemperatureUnitLabel = document.getElementById("apparent-temperature-unit");
+
 // Store the cities returned by the Geocoding API
 let cityResults = [];
+
 // Store the selected city and its geographic information
 let selectedCity = null;
+
 // Store the weather data returned by the Forecast API.
 let weatherData = null;
+
 // handle loading for 2 APIs
 let isSearchLoading = false;
 let isWeatherLoading = false;
 
+// Store the user's preferred temperature unit.
+let temperatureUnit = loadTemperatureUnit();
 
 
 // Convert a weather code into its Persian description and icon.
@@ -108,6 +117,50 @@ function formatWeatherNumber(value) {
     return Number(value).toLocaleString("en-US", {
         maximumFractionDigits: 1
     });
+}
+
+// Read the saved temperature unit.
+function loadTemperatureUnit() {
+    try {
+        if (localStorage.getItem("temperatureUnit") === "°F") {
+            return "°F";
+        }
+    } catch (error) {
+        // Use Celsius if localStorage is unavailable
+    }
+
+    return "°C";
+}
+
+// Convert Celsius to the selected display unit
+function getDisplayTemperature(celsius) {
+    if (temperatureUnit === "°F") {
+        return celsius * 9 / 5 + 32;
+    }
+
+    return celsius;
+}
+
+// Toggle the temperature unit and update the displayed weather
+function toggleTemperatureUnit() {
+    if (!weatherData || !selectedCity) {
+        return;
+    }
+
+    if (temperatureUnit === "°C") {
+        temperatureUnit = "°F";
+    } else {
+        temperatureUnit = "°C";
+    }
+
+    try {
+        localStorage.setItem("temperatureUnit", temperatureUnit);
+    } catch (error) {
+        // The unit can still be changed without localStorage.
+    }
+
+    renderCurrentWeather(selectedCity);
+    renderForecast();
 }
 
 
@@ -331,6 +384,8 @@ async function handleSearch(event) {
     cityResults = [];
     selectedCity = null;
     weatherData = null;
+    currentWeatherSection.hidden = true;
+    forecastSection.hidden = true;
 
     resultsSection.hidden = true;
     cityResultsList.textContent = "";
@@ -417,14 +472,23 @@ function renderCurrentWeather(city) {
     currentWeatherDescription.textContent = weatherInfo.description;
 
     // Display temperature and weather details
-    currentTemperature.textContent = formatWeatherNumber(current.temperature_2m);
-    apparentTemperature.textContent = formatWeatherNumber(current.apparent_temperature);
+    currentTemperature.textContent = formatWeatherNumber(getDisplayTemperature(current.temperature_2m));
+    apparentTemperature.textContent = formatWeatherNumber(getDisplayTemperature(current.apparent_temperature));
     currentHumidity.textContent = formatWeatherNumber(current.relative_humidity_2m);
     currentWindSpeed.textContent = formatWeatherNumber(current.wind_speed_10m);
 
     // Apply the night appearance when it is not daytime
     currentWeatherCard.classList.remove("is-night");
 
+
+    // Update temperature units and the toggle button label
+    temperatureUnitLabel.textContent = temperatureUnit;
+    apparentTemperatureUnitLabel.textContent = temperatureUnit;
+
+    unitToggle.textContent = temperatureUnit === "°C"
+        ? "تبدیل به فارنهایت"
+        : "تبدیل به سلسیوس";
+        
     if (current.is_day === 0) {
         currentWeatherCard.classList.add("is-night");
     }
@@ -510,23 +574,23 @@ function renderForecast() {
         details.append(
             createForecastDetail(
                 "بیشینه دما",
-                daily.temperature_2m_max[index],
+                getDisplayTemperature(daily.temperature_2m_max[index]),
                 "forecast-max",
-                "°C"
+                temperatureUnit
             ),
 
             createForecastDetail(
                 "کمینه دما",
-                daily.temperature_2m_min[index],
+                getDisplayTemperature(daily.temperature_2m_min[index]),
                 "forecast-min",
-                "°C"
+                temperatureUnit
             ),
 
             createForecastDetail(
                 "احتمال بارش",
                 daily.precipitation_probability_max[index],
                 "forecast-precipitation",
-                "%",
+                "%"
             )
         );
 
@@ -540,3 +604,5 @@ function renderForecast() {
 
 // Listen for search form submission
 searchForm.addEventListener("submit", handleSearch);
+// Listen for temperature unit changes.
+unitToggle.addEventListener("click", toggleTemperatureUnit);

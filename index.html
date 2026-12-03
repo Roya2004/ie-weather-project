@@ -38,7 +38,12 @@
                 aria-labelledby="current-weather-heading"
                 hidden
             >
-                <h2 id="current-weather-heading">آب‌وهوای فعلی</h2>
+                <div class="weather-section-header">
+                    <h2 id="current-weather-heading">آب‌وهوای فعلی</h2>
+                    <button type="button" id="unit-toggle">
+                        تبدیل به فارنهایت
+                    </button>
+                </div>
                 <article id="current-weather-card" class="current-weather-card">
                     <header class="weather-card-header">
                         <div class="location-info">
@@ -55,13 +60,15 @@
                     <div class="temperature-info">
                         <p class="current-temperature">
                             <bdi dir="ltr">
-                                <span id="current-temperature"></span> °C
+                                <span id="current-temperature"></span>
+                                <span id="temperature-unit">°C</span>
                             </bdi>
                         </p>
                         <p>
                             دمای احساسی:
                             <bdi dir="ltr">
-                                <span id="apparent-temperature"></span> °C
+                                <span id="apparent-temperature"></span>
+                                <span id="apparent-temperature-unit">°C</span>
                             </bdi>
                         </p>
                     </div>

@@ -154,10 +154,37 @@ body {
     margin-top: 20px;
 }
 
-/* Current weather section heading */
-.current-weather-section h2 {
-    margin: 0 0 16px;
+/* Arrange the weather heading and unit toggle button */
+.weather-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
 }
+
+/* Remove extra heading margin */
+.weather-section-header h2 {
+    margin: 0;
+}
+
+/* Temperature unit toggle button */
+#unit-toggle {
+    font: inherit;
+    padding: 8px 16px;
+    background-color: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Unit toggle hover state */
+#unit-toggle:hover {
+    background-color: #2d527d;
+}
+
 
 /* Current weather card - default day appearance */
 .current-weather-card {
@@ -345,6 +372,8 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+
 
 
 
