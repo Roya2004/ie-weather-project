@@ -354,6 +354,8 @@ async function fetchWeather(city) {
 
             renderCurrentWeather(city);
             renderForecast();
+            saveRecentCity(city);
+            renderRecentCities();
 
             searchMessage.textContent =
                 `اطلاعات ${city.name} از حافظه موقت بارگذاری شد؛ ${getCacheAgeText(cachedEntry.timestamp)}.`;
@@ -408,6 +410,8 @@ async function fetchWeather(city) {
 
             renderCurrentWeather(city);
             renderForecast();
+            saveRecentCity(city);
+            renderRecentCities();
 
             searchMessage.textContent =
                 `ارتباط با سرویس برقرار نشد؛ داده قدیمی ${city.name} نمایش داده شد (${getCacheAgeText(cachedEntry.timestamp)}).`;
