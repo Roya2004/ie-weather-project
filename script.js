@@ -438,13 +438,20 @@ function renderCityResults() {
         const button = document.createElement("button");
 
         const locationDetails = [
+            city.name,
             city.admin1,
             city.country
-        ].filter(Boolean).join("، "); //this part filters the missing values for a clean output
-        //the second part changes the array elements into a string splited by comma
+        ];
+
+        const featureDetails = city.feature_code
+            ? `نوع مکان: ${city.feature_code}`
+            : "";
 
         button.type = "button";
-        button.textContent = `${city.name}، ${locationDetails}`;
+        button.textContent = [
+            ...locationDetails,
+            featureDetails
+        ].filter(Boolean).join("، ");
 
         button.addEventListener("click", () => {
             selectCity(city);
