@@ -35,19 +35,19 @@ let cityResults = [];
 // Store the selected city and its geographic information
 let selectedCity = null;
 
-// Store the weather data returned by the Forecast API.
+// Store the weather data returned by the Forecast API
 let weatherData = null;
 
 // handle loading for 2 APIs
 let isSearchLoading = false;
 let isWeatherLoading = false;
 
-// Store the user's preferred temperature unit.
+// Store the user's preferred temperature unit
 let temperatureUnit = loadTemperatureUnit();
 
 let recentCities = loadRecentCities();
 
-// Convert a weather code into its Persian description and icon.
+// Convert a weather code into its Persian description and icon
 function getWeatherInfo(weatherCode) {
     switch (weatherCode) {
         case 0:
@@ -123,7 +123,7 @@ function formatWeatherNumber(value) {
     });
 }
 
-// Read the saved temperature unit.
+// Read the saved temperature unit
 function loadTemperatureUnit() {
     try {
         if (localStorage.getItem("temperatureUnit") === "°F") {
@@ -229,7 +229,7 @@ function toggleTemperatureUnit() {
     try {
         localStorage.setItem("temperatureUnit", temperatureUnit);
     } catch (error) {
-        // The unit can still be changed without localStorage.
+        // The unit can still be changed without localStorage
     }
 
     renderCurrentWeather(selectedCity);
@@ -253,12 +253,12 @@ function setLoading(isLoading, requestType = "search") {
 // Cache validity duration: 30 minutes.
 const WEATHER_CACHE_DURATION = 30 * 60 * 1000;
 
-// Create a unique cache key using the city's coordinates.
+// Create a unique cache key using the city's coordinates
 function getWeatherCacheKey(city) {
     return `weather_${city.latitude}_${city.longitude}`;
 }
 
-// Read cached weather data from localStorage.
+// Read cached weather data from localStorage
 function readWeatherCache(city) {
     try {
         const savedValue = localStorage.getItem(
@@ -288,7 +288,7 @@ function readWeatherCache(city) {
     }
 }
 
-// Save weather data and its retrieval time.
+// Save weather data and its retrieval time
 function saveWeatherCache(city, data) {
     try {
         const cacheEntry = {
@@ -302,7 +302,7 @@ function saveWeatherCache(city, data) {
         );
 
     } catch (error) {
-        // The application can still work without localStorage.
+        // The application can still work without localStorage
     }
 }
 
@@ -389,13 +389,13 @@ async function fetchWeather(city) {
 
         const data = await response.json();
 
-        // Update the weather data and its cache.
+        // Update the weather data and its cache
         weatherData = data;
         saveWeatherCache(city, data);
 
         renderCurrentWeather(city);
         renderForecast();
-        // Update the recently viewed cities.
+        // Update the recently viewed cities
         saveRecentCity(city);
         renderRecentCities();
 
@@ -404,7 +404,7 @@ async function fetchWeather(city) {
 
     } catch (error) {
 
-        // Display old cached data if the API request fails.
+        // Display old cached data if the API request fails
         if (cachedEntry) {
             weatherData = cachedEntry.data;
 
@@ -512,13 +512,13 @@ async function handleSearch(event) {
             return;
         }
 
-        // Automatically select the city when there is only one result.
+        // Automatically select the city when there is only one result
         if (cityResults.length === 1) {
             selectCity(cityResults[0]);
             return;
         }
 
-        // Display the results when multiple cities are found.
+        // Display the results when multiple cities are found
         renderCityResults();
 
         searchMessage.textContent =
@@ -684,7 +684,7 @@ function renderForecast() {
 
 // Listen for search form submission
 searchForm.addEventListener("submit", handleSearch);
-// Listen for temperature unit changes.
+// Listen for temperature unit changes
 unitToggle.addEventListener("click", toggleTemperatureUnit);
-// Display saved recent cities when the page loads.
+// Display saved recent cities when the page loads
 renderRecentCities();
